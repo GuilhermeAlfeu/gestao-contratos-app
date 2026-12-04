@@ -1,0 +1,97 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'erros.dart';
+
+// FORA DE USO no ambiente de demonstração: nada no app importa este arquivo.
+// Guardado como referência para uma integração futura (será movido na etapa 3).
+
+/// Comunicação com o "Iniciar Servidor de Rede" do escritório.
+class Api {
+  static const _kServidor = 'servidor', _kToken = 'token', _kUsuario = 'usuario';
+  String servidor = '';
+  String? token;
+  String usuarioLembrado = '';
+  SharedPreferences? _prefs;
+
+  Future<void> iniciar() async {
+    _prefs = await SharedPreferences.getInstance();
+    servidor = _prefs!.getString(_kServidor) ?? '';
+    token = _prefs!.getString(_kToken);
+    usuarioLembrado = _prefs!.getString(_kUsuario) ?? '';
+  }
+
+  /// Aceita "192.168.0.10", "192.168.0.10:8765" ou "http://SERVIDOR:8765/login.html".
+  static String normalizar(String t) {
+    var e = t.trim().replaceAll(RegExp(r'/(index|login)\.html$'), '').replaceAll(RegExp(r'/+$'), '');
+    if (e.isEmpty) return '';
+    if (!RegExp(r'^https?://', caseSensitive: false).hasMatch(e)) e = 'http://$e';
+    final semEsquema = e.replaceFirst(RegExp(r'^https?://', caseSensitive: false), '');
+    if (!semEsquema.contains(':') && e.toLowerCase().startsWith('http://')) e = '$e:8765';
+    return e;
+  }
+
+  Future<void> testar(String endereco) async {
+    try {
+      final r = await http.get(Uri.parse('$endereco/login.html')).timeout(const Duration(seconds: 6));
+      if (r.statusCode != 200) throw ApiErro('O endereço respondeu, mas não parece ser o Gestão de Contratos.');
+    } on ApiErro {
+      rethrow;
+    } catch (_) {
+      throw ApiErro('Não encontrei o servidor em $endereco.\n\n'
+          'Confira se o celular está no Wi-Fi do escritório e se a janela "Iniciar Servidor de Rede" está aberta no computador.');
+    }
+  }
+
+  Future<void> definirServidor(String endereco) async {
+    servidor = endereco;
+    await _prefs?.setString(_kServidor, endereco);
+  }
+
+  Future<void> definirToken(String? t) async {
+    token = t;
+    if (t == null) {
+      await _prefs?.remove(_kToken);
+    } else {
+      await _prefs?.setString(_kToken, t);
+    }
+  }
+
+  Future<void> lembrarUsuario(String u) async {
+    usuarioLembrado = u;
+    await _prefs?.setString(_kUsuario, u);
+  }
+
+  Future<Map<String, dynamic>> get(String caminho) => _req('GET', caminho, null);
+  Future<Map<String, dynamic>> post(String caminho, [Map<String, dynamic>? corpo]) => _req('POST', caminho, corpo ?? const {});
+
+  Future<Map<String, dynamic>> _req(String metodo, String caminho, Map<String, dynamic>? corpo) async {
+    if (servidor.isEmpty) throw ApiErro('Servidor não configurado.');
+    final req = http.Request(metodo, Uri.parse('$servidor/api/$caminho'));
+    req.headers['Accept'] = 'application/json';
+    if (token != null) req.headers['X-Sessao'] = token!;
+    if (corpo != null) {
+      req.headers['Content-Type'] = 'application/json; charset=utf-8';
+      req.bodyBytes = utf8.encode(jsonEncode(corpo));
+    }
+    http.Response r;
+    try {
+      r = await http.Response.fromStream(await req.send().timeout(const Duration(seconds: 20)));
+    } catch (_) {
+      throw ApiErro('Sem conexão com o servidor. Confira o Wi-Fi do escritório e se o servidor está ligado.');
+    }
+    Map<String, dynamic> j = {};
+    try {
+      final d = jsonDecode(utf8.decode(r.bodyBytes));
+      if (d is Map<String, dynamic>) j = d;
+    } catch (_) {}
+    if (r.statusCode == 401 && caminho != 'login' && caminho != 'senha') throw SessaoExpirada();
+    if (r.statusCode < 200 || r.statusCode >= 300) {
+      throw ApiErro((j['erro'] ?? 'Erro ${r.statusCode} no servidor.').toString(), r.statusCode);
+    }
+    return j;
+  }
+}
