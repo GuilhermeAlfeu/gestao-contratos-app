@@ -6,6 +6,12 @@ Aplicativo mobile, feito em **Flutter**, para escritórios de contabilidade cont
 
 É a versão mobile do sistema de contratos, feita em parceria com [Yan Pablo](https://github.com/yanpablo-dev): eu desenvolvi o app e ele, o sistema web.
 
+## Telas
+
+| Login | Painel | Contratos | Vencimentos e reajustes |
+|---|---|---|---|
+| <img src="docs/telas/login.png" width="200" alt="Login"> | <img src="docs/telas/painel.png" width="200" alt="Painel"> | <img src="docs/telas/contratos.png" width="200" alt="Contratos"> | <img src="docs/telas/prazos.png" width="200" alt="Vencimentos e reajustes"> |
+
 ## Funcionalidades
 
 - Login com perfis de acesso (administrador, operador e somente consulta) e troca de senha obrigatória no primeiro acesso
