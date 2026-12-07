@@ -1,5 +1,7 @@
 # Gestão de Contratos — App
 
+[![Testes](https://github.com/GuilhermeAlfeu/gestao-contratos-app/actions/workflows/testes.yml/badge.svg)](https://github.com/GuilhermeAlfeu/gestao-contratos-app/actions/workflows/testes.yml)
+
 Aplicativo mobile, feito em **Flutter**, para escritórios de contabilidade controlarem os contratos de prestação de serviço dos seus clientes: honorários mensais, vigência, aviso prévio, renovação, reajustes e histórico, com alertas de prazo e relatórios.
 
 É a versão mobile do sistema de contratos, feita em parceria com [Yan Pablo](https://github.com/yanpablo-dev): eu desenvolvi o app e ele, o sistema web.

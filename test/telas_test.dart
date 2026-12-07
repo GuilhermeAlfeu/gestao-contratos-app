@@ -17,7 +17,9 @@ import 'package:gestao_contratos/modulos/modelos.dart';
 import 'package:gestao_contratos/modulos/modulo.dart';
 import 'package:gestao_contratos/ui/tema.dart';
 
+// Chave nova a cada chamada: cada tela começa com um Navigator limpo, sem rotas da tela anterior.
 Widget _app(Widget tela) => MaterialApp(
+      key: UniqueKey(),
       theme: criarTema(),
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
@@ -86,7 +88,7 @@ void main() {
     }
 
     /// Abre o registro, toca no botão da ação, preenche/confirma diálogos e devolve o registro atualizado.
-    Future<Map<String, dynamic>?> acao(Modulo m, bool Function(Map<String, dynamic>) qual, String botao, {String? texto, List<String> confirmar = const []}) async {
+    Future<Map<String, dynamic>?> acao(Modulo m, bool Function(Map<String, dynamic>) qual, String botao, {String? texto, Map<String, String> preencher = const {}, List<String> confirmar = const [], int esperas = 0}) async {
       final r = m.itens.firstWhere(qual, orElse: () => throw StateError('${m.titulo}: nenhum registro para "$botao"'));
       await t.pumpWidget(_app(TelaRegistro(m, r['id'] as int)));
       await t.pumpAndSettle();
@@ -97,9 +99,20 @@ void main() {
         await t.tap(find.text('Confirmar'));
         await t.pumpAndSettle();
       }
+      for (final e in preencher.entries) {
+        final campo = find.widgetWithText(TextField, e.key);
+        await t.ensureVisible(campo);
+        await t.enterText(campo, e.value);
+        await t.pumpAndSettle();
+      }
       for (final c in confirmar) {
         await t.tap(find.text(c).last);
         await t.pumpAndSettle();
+      }
+      // O repositório de demonstração simula 250 ms por gravação: ações que gravam
+      // mais de um registro precisam esperar as gravações que ficaram pendentes.
+      for (var i = 0; i < esperas; i++) {
+        await t.pump(const Duration(milliseconds: 300));
       }
       expect(t.takeException(), isNull, reason: '${m.titulo}: $botao');
       return app.registro(m.colecao, r['id'] as int);
@@ -131,7 +144,9 @@ void main() {
     expect(r!['situacao'], 'Enviada');
     r = await acao(modPropostas, (x) => x['id'] == r!['id'], 'Aceita');
     expect(r!['situacao'], 'Aceita');
-    r = await acao(modPropostas, (x) => x['id'] == r!['id'], 'Gerar contrato', confirmar: ['Gerar contrato (simulado)']);
+    // A proposta é de um prospect (ainda não é cliente): CNPJ e endereço são digitados.
+    r = await acao(modPropostas, (x) => x['id'] == r!['id'], 'Gerar contrato',
+        preencher: {'CNPJ / CPF': '11.222.333/0001-81', 'Endereço': 'Rua Exemplo, 100, Brasília/DF'}, confirmar: ['Gerar contrato (simulado)']);
     expect(app.registros('contratos_novos').length, novosAntes + 1);
     expect(ultimo(r), 'Contrato gerado a partir desta proposta');
     r = await acao(modPropostas, (x) => x['situacao'] == 'Enviada', 'Recusada', texto: 'Preço');
@@ -154,14 +169,20 @@ void main() {
     r = await acao(modPastas, (x) => x['classificacao'] == 'Revisar', 'Não é nossa');
     expect(r!['classificacao'], 'Não é nossa');
     final movAntes = app.registros('movimentacoes').length;
-    r = await acao(modPastas, (x) => x['local'] == 'Encerrados' && x['classificacao'] == 'Restaurar', 'Restaurar para Ativos');
+    r = await acao(modPastas, (x) => x['local'] == 'Encerrados' && x['classificacao'] == 'Restaurar', 'Restaurar para Ativos', esperas: 3);
     expect([r!['local'], r['classificacao']], ['Ativos', 'Nossa']);
     expect(app.registros('movimentacoes').length, movAntes + 1);
 
     // Cadastro genérico e exclusão
+    // O formulário fecha a própria tela ao salvar: abre por cima de uma tela base.
+    Future<void> abrirForm() async {
+      await t.pumpWidget(_app(const Scaffold()));
+      t.state<NavigatorState>(find.byType(Navigator)).push(MaterialPageRoute<void>(builder: (_) => TelaFormRegistro(modAgenda)));
+      await t.pumpAndSettle();
+    }
+
     final agAntes = app.registros('agenda').length;
-    await t.pumpWidget(_app(TelaFormRegistro(modAgenda)));
-    await t.pumpAndSettle();
+    await abrirForm();
     await t.enterText(find.widgetWithText(TextField, 'Nome completo *'), 'Contato Criado no Teste');
     await t.tap(find.text('Salvar'));
     await t.pumpAndSettle();
@@ -178,8 +199,7 @@ void main() {
     expect(app.registro('agenda', novo['id'] as int), isNull);
 
     // Obrigatório vazio não salva
-    await t.pumpWidget(_app(TelaFormRegistro(modAgenda)));
-    await t.pumpAndSettle();
+    await abrirForm();
     await t.tap(find.text('Salvar'));
     await t.pumpAndSettle();
     expect(find.text('Preencha: Nome completo.'), findsOneWidget);
