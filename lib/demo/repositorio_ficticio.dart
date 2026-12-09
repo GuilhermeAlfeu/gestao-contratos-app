@@ -20,7 +20,7 @@ class RepositorioFicticio implements Repositorio {
 
   RepositorioFicticio({this.atraso = const Duration(milliseconds: 250), DateTime Function()? relogio}) : _relogio = relogio ?? DateTime.now;
 
-  static const _kBanco = 'demo_banco', _kSessao = 'demo_sessao', _kUsuario = 'demo_usuario_lembrado';
+  static const _kBanco = 'demo_banco_v2', _kBancoAntigo = 'demo_banco', _kSessao = 'demo_sessao', _kUsuario = 'demo_usuario_lembrado';
 
   static const _campos = {
     'clientes': ['razaoSocial', 'nomeFantasia', 'documento', 'tipoPessoa', 'regime', 'inscricao', 'contato', 'email', 'telefone', 'cep', 'endereco', 'cidade', 'uf', 'ativo', 'observacoes'],
@@ -37,6 +37,8 @@ class RepositorioFicticio implements Repositorio {
   @override
   Future<void> iniciar() async {
     _prefs = await SharedPreferences.getInstance();
+    // Descarta a base salva por versões anteriores da demonstração.
+    if (_prefs.containsKey(_kBancoAntigo)) await _prefs.remove(_kBancoAntigo);
     final salvo = _prefs.getString(_kBanco);
     Map<String, dynamic>? db;
     if (salvo != null) {
