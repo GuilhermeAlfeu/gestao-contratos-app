@@ -11,7 +11,7 @@
   if (window.matchMedia('(max-width: 700px)').matches) location.replace('app/');
 </script>
 <style>
-  :root { --cor: #2c5fd6; --fundo: #f3f5f9; --texto: #1d2433; --suave: #5b6478; }
+  :root { --cor: #1f5fd1; --fundo: #f2f6fc; --texto: #0f1e36; --suave: #4c5d78; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--cor) 14%, transparent), transparent 45%), var(--fundo);
@@ -32,8 +32,6 @@
   .celular { flex: none; width: 390px; height: min(844px, calc(100vh - 48px)); border-radius: 46px; padding: 12px;
              background: #11151c; box-shadow: 0 30px 60px -20px rgba(20, 30, 50, .45); }
   iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: white; }
-  .versoes { font-size: 15px; margin: -6px 0 18px; }
-  .versoes a { color: var(--cor); font-weight: 600; }
   footer { margin-top: 26px; font-size: 13px; color: #8a93a6; }
   footer a { color: inherit; }
   @media (max-width: 960px) { main { flex-direction: column; gap: 32px; } .texto { text-align: center; } ul { text-align: left; display: inline-block; } }
@@ -52,7 +50,6 @@
       <li>Perfis de acesso: administrador, operador e consulta</li>
     </ul>
     <div class="aviso">Para entrar, toque em um dos <b>usuários de demonstração</b> na tela de login. Senha de todos: <code>demo123</code>.</div>
-    <p class="versoes">Também disponível com <a href="tema-web/">as cores do sistema web</a>.</p>
     <div class="botoes">
       <a class="principal" href="app/" target="_blank" rel="noopener">Abrir em tela cheia</a>
       <a class="secundario" href="https://github.com/GuilhermeAlfeu/gestao-contratos-app" target="_blank" rel="noopener">Ver código no GitHub</a>

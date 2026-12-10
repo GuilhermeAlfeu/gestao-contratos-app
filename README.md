@@ -2,7 +2,7 @@
 
 [![Testes](https://github.com/GuilhermeAlfeu/gestao-contratos-app/actions/workflows/testes.yml/badge.svg)](https://github.com/GuilhermeAlfeu/gestao-contratos-app/actions/workflows/testes.yml)
 
-**[▶ Testar a demonstração online](https://guilhermealfeu.github.io/gestao-contratos-app/)**: roda no navegador, com dados fictícios. Também há uma [versão com as cores do sistema web](https://guilhermealfeu.github.io/gestao-contratos-app/tema-web/).
+**[▶ Testar a demonstração online](https://guilhermealfeu.github.io/gestao-contratos-app/)**: roda no navegador, com dados fictícios.
 
 Aplicativo mobile, feito em **Flutter**, para escritórios de contabilidade controlarem os contratos de prestação de serviço dos seus clientes: honorários mensais, vigência, aviso prévio, renovação, reajustes e histórico, com alertas de prazo e relatórios.
 
@@ -10,9 +10,9 @@ Aplicativo mobile, feito em **Flutter**, para escritórios de contabilidade cont
 
 ## Telas
 
-| Login | Painel | Contratos | Vencimentos e reajustes |
-|---|---|---|---|
-| <img src="docs/telas/login.png" width="200" alt="Login"> | <img src="docs/telas/painel.png" width="200" alt="Painel"> | <img src="docs/telas/contratos.png" width="200" alt="Contratos"> | <img src="docs/telas/prazos.png" width="200" alt="Vencimentos e reajustes"> |
+| Login | Painel | Contratos | Vencimentos e reajustes | Tema escuro |
+|---|---|---|---|---|
+| <img src="docs/telas/login.png" width="200" alt="Login"> | <img src="docs/telas/painel.png" width="200" alt="Painel"> | <img src="docs/telas/contratos.png" width="200" alt="Contratos"> | <img src="docs/telas/prazos.png" width="200" alt="Vencimentos e reajustes"> | <img src="docs/telas/escuro.png" width="200" alt="Painel no tema escuro"> |
 
 ## Funcionalidades
 
