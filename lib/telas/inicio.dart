@@ -123,7 +123,7 @@ class PainelTela extends StatelessWidget {
       onRefresh: () => _puxarAtualizar(context),
       child: ListView(padding: EdgeInsets.zero, children: [
         Container(
-          decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF2A4A8F), Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+          decoration: const BoxDecoration(gradient: LinearGradient(colors: [Cores.navy700, Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight)),
           padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 18, 20, 26),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [

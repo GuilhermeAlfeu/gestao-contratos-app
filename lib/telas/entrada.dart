@@ -32,7 +32,7 @@ class _TopoMarca extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: double.infinity,
         decoration: const BoxDecoration(
-          gradient: LinearGradient(colors: [Color(0xFF2A4A8F), Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(colors: [Cores.navy700, Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
         padding: EdgeInsets.fromLTRB(24, MediaQuery.of(context).padding.top + 36, 24, 32),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

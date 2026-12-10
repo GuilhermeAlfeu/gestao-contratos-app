@@ -2,7 +2,7 @@
 
 [![Testes](https://github.com/GuilhermeAlfeu/gestao-contratos-app/actions/workflows/testes.yml/badge.svg)](https://github.com/GuilhermeAlfeu/gestao-contratos-app/actions/workflows/testes.yml)
 
-**[▶ Testar a demonstração online](https://guilhermealfeu.github.io/gestao-contratos-app/)**: roda no navegador, com dados fictícios.
+**[▶ Testar a demonstração online](https://guilhermealfeu.github.io/gestao-contratos-app/)**: roda no navegador, com dados fictícios. Também há uma [versão com as cores do sistema web](https://guilhermealfeu.github.io/gestao-contratos-app/tema-web/).
 
 Aplicativo mobile, feito em **Flutter**, para escritórios de contabilidade controlarem os contratos de prestação de serviço dos seus clientes: honorários mensais, vigência, aviso prévio, renovação, reajustes e histórico, com alertas de prazo e relatórios.
 
