@@ -123,7 +123,7 @@ class _TelaConciliacaoState extends State<TelaConciliacao> {
   Widget _lista(String titulo, String col, List<Map<String, dynamic>> itens, int? sel) {
     final ver = itens.where((x) => !_soPendentes || _id(x['conciliadoCom']) == 0).toList()..sort((a, b) => '${a['data']}'.compareTo('${b['data']}'));
     return Secao('$titulo (${itens.where((x) => _id(x['conciliadoCom']) == 0).length} pendentes)', [
-      if (ver.isEmpty) const Text('Nada pendente.', style: TextStyle(color: Cores.texto3)),
+      if (ver.isEmpty) Text('Nada pendente.', style: TextStyle(color: Cores.texto3)),
       for (final x in ver)
         InkWell(
           onTap: _ocupado ? null : () => _tocar(col, x),
@@ -142,7 +142,7 @@ class _TelaConciliacaoState extends State<TelaConciliacao> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('${x['descricao']}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-                  Text(data('${x['data']}'), style: const TextStyle(color: Cores.texto3, fontSize: 12)),
+                  Text(data('${x['data']}'), style: TextStyle(color: Cores.texto3, fontSize: 12)),
                 ]),
               ),
               Text(moeda(_n(x['valor'])), style: TextStyle(fontWeight: FontWeight.w700, color: _n(x['valor']) < 0 ? Cores.perigo : Cores.ok)),
@@ -160,7 +160,7 @@ class _TelaConciliacaoState extends State<TelaConciliacao> {
     return Scaffold(
       appBar: AppBar(title: const Text('Conciliação bancária')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        const Text('Razão contábil × extrato bancário, com lançamentos fictícios. Toque num lançamento de cada lado para conciliar manualmente; '
+        Text('Razão contábil × extrato bancário, com lançamentos fictícios. Toque num lançamento de cada lado para conciliar manualmente; '
             'toque num conciliado para desfazer.', style: TextStyle(color: Cores.texto3, height: 1.4)),
         const SizedBox(height: 12),
         Resumo([

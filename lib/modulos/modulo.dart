@@ -200,7 +200,7 @@ class _TelaModuloState extends State<TelaModulo> {
             )
           : null,
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 96), children: [
-        Text(m.descricao, style: const TextStyle(color: Cores.texto3, height: 1.4)),
+        Text(m.descricao, style: TextStyle(color: Cores.texto3, height: 1.4)),
         const SizedBox(height: 12),
         if (m.topo != null) ...[m.topo!(context, todos), const SizedBox(height: 12)],
         CampoBusca('Buscar em ${m.titulo.toLowerCase()}…', _busca, (v) => setState(() => _busca = v)),
@@ -249,7 +249,7 @@ class _Cartao extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(m.tituloDe(r), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                 const SizedBox(height: 3),
-                Text(m.subtituloDe(r), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Cores.texto3, fontSize: 13)),
+                Text(m.subtituloDe(r), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Cores.texto3, fontSize: 13)),
                 if (sit.isNotEmpty) ...[const SizedBox(height: 7), seloSituacao(sit)],
               ]),
             ),
@@ -257,7 +257,7 @@ class _Cartao extends StatelessWidget {
               const SizedBox(width: 8),
               Text(valor, style: const TextStyle(fontWeight: FontWeight.w700)),
             ],
-            const Icon(Icons.chevron_right, color: Cores.texto3),
+            Icon(Icons.chevron_right, color: Cores.texto3),
           ]),
         ),
       ),
@@ -339,12 +339,12 @@ class TelaRegistro extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
           child: Secao('Histórico (${hist.length})', [
-            if (hist.isEmpty) const Text('Sem registros.', style: TextStyle(color: Cores.texto3)),
+            if (hist.isEmpty) Text('Sem registros.', style: TextStyle(color: Cores.texto3)),
             for (final e in hist)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 7),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('${dataHora('${e['em']}')} · ${e['por']}', style: const TextStyle(color: Cores.texto3, fontSize: 12)),
+                  Text('${dataHora('${e['em']}')} · ${e['por']}', style: TextStyle(color: Cores.texto3, fontSize: 12)),
                   const SizedBox(height: 2),
                   Text('${e['texto']}'),
                 ]),
@@ -474,7 +474,7 @@ class Resumo extends StatelessWidget {
             Wrap(spacing: 22, runSpacing: 10, children: [
               for (final (r, v) in itens)
                 Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                  Text(r.toUpperCase(), style: const TextStyle(fontSize: 10.5, letterSpacing: .5, fontWeight: FontWeight.w700, color: Cores.texto3)),
+                  Text(r.toUpperCase(), style: TextStyle(fontSize: 10.5, letterSpacing: .5, fontWeight: FontWeight.w700, color: Cores.texto3)),
                   const SizedBox(height: 2),
                   Text(v, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                 ]),

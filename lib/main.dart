@@ -16,6 +16,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('pt_BR');
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  await controleTema.carregar();
   runApp(const GestaoContratosApp());
   app.iniciar();
 }
@@ -24,7 +25,9 @@ class GestaoContratosApp extends StatelessWidget {
   const GestaoContratosApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: controleTema, builder: (context, _) => _app());
+
+  Widget _app() {
     return MaterialApp(
       title: 'Gestão de Contratos',
       debugShowCheckedModeBanner: false,

@@ -85,7 +85,7 @@ class Avatar extends StatelessWidget {
         width: tamanho,
         height: tamanho,
         alignment: Alignment.center,
-        decoration: const BoxDecoration(color: Cores.azulClaro, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: Cores.azulClaro, shape: BoxShape.circle),
         child: Text(iniciais(nome), style: TextStyle(color: Cores.azulEscuro, fontWeight: FontWeight.w700, fontSize: tamanho * .36)),
       );
 }
@@ -120,9 +120,9 @@ class Vazio extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
         child: Column(children: [
-          Icon(icone, size: 42, color: const Color(0xFFC9D1DF)),
+          Icon(icone, size: 42, color: Cores.bordaForte),
           const SizedBox(height: 10),
-          Text(texto, textAlign: TextAlign.center, style: const TextStyle(color: Cores.texto3)),
+          Text(texto, textAlign: TextAlign.center, style: TextStyle(color: Cores.texto3)),
         ]),
       );
 }
@@ -136,7 +136,7 @@ class Info extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 7),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(rotulo.toUpperCase(), style: const TextStyle(fontSize: 11, letterSpacing: .5, fontWeight: FontWeight.w700, color: Cores.texto3)),
+          Text(rotulo.toUpperCase(), style: TextStyle(fontSize: 11, letterSpacing: .5, fontWeight: FontWeight.w700, color: Cores.texto3)),
           const SizedBox(height: 3),
           filho ?? Text((valor == null || valor!.isEmpty) ? '—' : valor!, style: const TextStyle(fontSize: 15)),
         ]),
@@ -156,7 +156,7 @@ class CaixaAlerta extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(Icons.warning_amber_rounded, size: 20, color: perigo ? Cores.perigo : Cores.aviso),
         const SizedBox(width: 10),
-        Expanded(child: Text('${a.texto} (${data(a.data)})', style: TextStyle(color: perigo ? const Color(0xFF8A1C13) : const Color(0xFF6B4500)))),
+        Expanded(child: Text('${a.texto} (${data(a.data)})', style: TextStyle(color: perigo ? Cores.perigoTexto : Cores.avisoTexto))),
       ]),
     );
   }
@@ -168,7 +168,7 @@ class Cabecalho extends StatelessWidget {
   const Cabecalho(this.filhos, {super.key});
   @override
   Widget build(BuildContext context) => Container(
-        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+        decoration: BoxDecoration(gradient: LinearGradient(colors: [Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight)),
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
         child: DefaultTextStyle(
           style: const TextStyle(color: Colors.white),
@@ -195,7 +195,7 @@ class TituloForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 22, bottom: 10),
-        child: Text(texto.toUpperCase(), style: const TextStyle(color: Cores.azul, fontWeight: FontWeight.w800, fontSize: 12, letterSpacing: 1)),
+        child: Text(texto.toUpperCase(), style: TextStyle(color: Cores.azul, fontWeight: FontWeight.w800, fontSize: 12, letterSpacing: 1)),
       );
 }
 
@@ -318,8 +318,8 @@ class Interruptor extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
         // Material (e não Container) para o efeito de toque aparecer sobre o fundo branco
-        color: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: const BorderSide(color: Color(0xFFC9D1DF))),
+        color: Cores.superficie,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: Cores.bordaForte)),
         child: SwitchListTile(
           value: valor,
           onChanged: aoMudar,
@@ -357,7 +357,7 @@ class RodapeAcao extends StatelessWidget {
   const RodapeAcao(this.filho, {super.key});
   @override
   Widget build(BuildContext context) => Container(
-        decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Cores.borda))),
+        decoration: BoxDecoration(color: Cores.superficie, border: Border(top: BorderSide(color: Cores.borda))),
         padding: EdgeInsets.fromLTRB(16, 10, 16, 10 + MediaQuery.of(context).padding.bottom),
         child: filho,
       );
@@ -375,7 +375,7 @@ class CampoBusca extends StatelessWidget {
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           hintText: dica,
-          prefixIcon: const Icon(Icons.search, color: Cores.texto3),
+          prefixIcon: Icon(Icons.search, color: Cores.texto3),
           fillColor: Cores.fundo,
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),

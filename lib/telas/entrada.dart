@@ -18,7 +18,7 @@ class Logo extends StatelessWidget {
 class TelaAbertura extends StatelessWidget {
   const TelaAbertura({super.key});
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) => Scaffold(
         backgroundColor: Cores.navy900,
         body: Center(child: Logo(tamanho: 96)),
       );
@@ -31,7 +31,7 @@ class _TopoMarca extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(colors: [Cores.navy700, Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
         padding: EdgeInsets.fromLTRB(24, MediaQuery.of(context).padding.top + 36, 24, 32),
@@ -82,7 +82,7 @@ class _TelaLoginState extends State<TelaLogin> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Cores.superficie,
       body: SingleChildScrollView(
         child: Column(children: [
           const _TopoMarca('Gestão de Contratos', 'Contelb Contabilidade e Auditoria'),
@@ -92,14 +92,14 @@ class _TelaLoginState extends State<TelaLogin> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 const Text('Entrar', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                const Text('Use seu usuário e senha do sistema.', style: TextStyle(color: Cores.texto3)),
+                Text('Use seu usuário e senha do sistema.', style: TextStyle(color: Cores.texto3)),
                 const SizedBox(height: 20),
                 if (_erro != null)
                   Container(
                     margin: const EdgeInsets.only(bottom: 14),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(color: Cores.perigoBg, borderRadius: BorderRadius.circular(10)),
-                    child: Text(_erro!, style: const TextStyle(color: Cores.perigo)),
+                    child: Text(_erro!, style: TextStyle(color: Cores.perigo)),
                   ),
                 TextField(
                   controller: _u,
@@ -131,7 +131,7 @@ class _TelaLoginState extends State<TelaLogin> {
                 const SizedBox(height: 6),
                 BotaoSalvar(salvando: _entrando, onPressed: _entrar, texto: 'Entrar'),
                 const SizedBox(height: 24),
-                const Text('Esqueceu a senha? Peça ao administrador para redefini-la.', textAlign: TextAlign.center, style: TextStyle(color: Cores.texto3, fontSize: 13)),
+                Text('Esqueceu a senha? Peça ao administrador para redefini-la.', textAlign: TextAlign.center, style: TextStyle(color: Cores.texto3, fontSize: 13)),
                 const SizedBox(height: 16),
                 _UsuariosDemo(onEscolher: (login) {
                   setState(() {
@@ -158,9 +158,9 @@ class _UsuariosDemo extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(color: Cores.avisoBg, borderRadius: BorderRadius.circular(10)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Usuários de demonstração', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF6B4500))),
+          Text('Usuários de demonstração', style: TextStyle(fontWeight: FontWeight.w700, color: Cores.avisoTexto)),
           const SizedBox(height: 2),
-          const Text('Senha de todos: $senhaDemo. Toque para preencher.', style: TextStyle(color: Color(0xFF6B4500), fontSize: 13)),
+          Text('Senha de todos: $senhaDemo. Toque para preencher.', style: TextStyle(color: Cores.avisoTexto, fontSize: 13)),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final e in usuariosDemo.entries)
@@ -223,14 +223,14 @@ class _TelaSenhaState extends State<TelaSenha> {
             margin: const EdgeInsets.only(bottom: 18),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: Cores.avisoBg, borderRadius: BorderRadius.circular(10)),
-            child: const Text('Por segurança, troque a senha provisória antes de continuar.', style: TextStyle(color: Color(0xFF6B4500))),
+            child: Text('Por segurança, troque a senha provisória antes de continuar.', style: TextStyle(color: Cores.avisoTexto)),
           ),
         if (_erro != null)
           Container(
             margin: const EdgeInsets.only(bottom: 14),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(color: Cores.perigoBg, borderRadius: BorderRadius.circular(10)),
-            child: Text(_erro!, style: const TextStyle(color: Cores.perigo)),
+            child: Text(_erro!, style: TextStyle(color: Cores.perigo)),
           ),
         TextField(controller: _atual, obscureText: true, decoration: const InputDecoration(labelText: 'Senha atual')),
         const Espaco(),

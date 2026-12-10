@@ -100,7 +100,7 @@ class RelatoriosTela extends StatelessWidget {
         separatorBuilder: (_, i) => const SizedBox(height: 10),
         itemBuilder: (_, i) {
           if (i == rels.length) {
-            return const Padding(
+            return Padding(
               padding: EdgeInsets.all(8),
               child: Text('Para exportar para Excel ou imprimir, use o sistema no computador.', textAlign: TextAlign.center, style: TextStyle(color: Cores.texto3, fontSize: 12.5)),
             );
@@ -117,7 +117,7 @@ class RelatoriosTela extends StatelessWidget {
                 child: Icon(r.icone, color: Cores.azul),
               ),
               title: Text(r.titulo, style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(r.descricao, style: const TextStyle(color: Cores.texto3, fontSize: 12.5)),
+              subtitle: Text(r.descricao, style: TextStyle(color: Cores.texto3, fontSize: 12.5)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _TelaRelatorio(i))),
             ),
@@ -187,8 +187,8 @@ class _ItemRel extends StatelessWidget {
             ]),
             const SizedBox(height: 2),
             Row(children: [
-              Expanded(child: Text(l.sub, style: const TextStyle(color: Cores.texto3, fontSize: 12.5))),
-              if (l.detalhe != null && l.detalhe!.isNotEmpty) Text(l.detalhe!, style: const TextStyle(color: Cores.texto2, fontSize: 12.5)),
+              Expanded(child: Text(l.sub, style: TextStyle(color: Cores.texto3, fontSize: 12.5))),
+              if (l.detalhe != null && l.detalhe!.isNotEmpty) Text(l.detalhe!, style: TextStyle(color: Cores.texto2, fontSize: 12.5)),
             ]),
             if (l.peso >= 0) ...[
               const SizedBox(height: 7),
@@ -198,7 +198,7 @@ class _ItemRel extends StatelessWidget {
                   child: Container(
                     height: 8,
                     width: (c.maxWidth * l.peso).clamp(2, c.maxWidth),
-                    decoration: const BoxDecoration(color: Cores.azul, borderRadius: BorderRadius.horizontal(right: Radius.circular(4))),
+                    decoration: BoxDecoration(color: Cores.azul, borderRadius: BorderRadius.horizontal(right: Radius.circular(4))),
                   ),
                 ),
               ),

@@ -105,7 +105,7 @@ class TelaModelos extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Modelos de Contrato')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          const Text('Gere contratos novos a partir dos modelos. A prévia mostra o texto final; o resultado fica em "Contratos Novos". Nenhum arquivo é criado.',
+          Text('Gere contratos novos a partir dos modelos. A prévia mostra o texto final; o resultado fica em "Contratos Novos". Nenhum arquivo é criado.',
               style: TextStyle(color: Cores.texto3, height: 1.4)),
           const SizedBox(height: 12),
           for (final mod in modelosContrato)
@@ -115,12 +115,12 @@ class TelaModelos extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
-                    const Icon(Icons.description_outlined, color: Cores.azul),
+                    Icon(Icons.description_outlined, color: Cores.azul),
                     const SizedBox(width: 10),
                     Expanded(child: Text(mod.nome, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
                   ]),
                   const SizedBox(height: 6),
-                  Text(mod.descricao, style: const TextStyle(color: Cores.texto2)),
+                  Text(mod.descricao, style: TextStyle(color: Cores.texto2)),
                   const SizedBox(height: 12),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     if (podeEditarDados)
@@ -229,8 +229,8 @@ class _TelaGeradorState extends State<TelaGerador> {
       spans.add(TextSpan(text: widget.modelo.texto.substring(i, m.start)));
       final x = v[m[1]] ?? '';
       spans.add(x.isEmpty
-          ? TextSpan(text: ' ${m[1]} ', style: const TextStyle(backgroundColor: Color(0xFFFFE8A3), fontWeight: FontWeight.w700))
-          : TextSpan(text: x, style: const TextStyle(color: Cores.azulEscuro, fontWeight: FontWeight.w600)));
+          ? TextSpan(text: ' ${m[1]} ', style: TextStyle(backgroundColor: Cores.destaque, fontWeight: FontWeight.w700))
+          : TextSpan(text: x, style: TextStyle(color: Cores.azulEscuro, fontWeight: FontWeight.w600)));
       i = m.end;
     }
     spans.add(TextSpan(text: widget.modelo.texto.substring(i)));
@@ -306,7 +306,7 @@ class _TelaGeradorState extends State<TelaGerador> {
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(color: Cores.azulClaro, borderRadius: BorderRadius.circular(10)),
-            child: Text('Substitui o contrato antigo: ${widget.substitui}', style: const TextStyle(color: Cores.azulEscuro)),
+            child: Text('Substitui o contrato antigo: ${widget.substitui}', style: TextStyle(color: Cores.azulEscuro)),
           ),
         Autocomplete<String>(
           initialValue: TextEditingValue(text: widget.empresa),
@@ -334,15 +334,15 @@ class _TelaGeradorState extends State<TelaGerador> {
           ),
         const SizedBox(height: 8),
         Row(children: [
-          const Text('PRÉVIA', style: TextStyle(color: Cores.azul, fontWeight: FontWeight.w800, fontSize: 12, letterSpacing: 1)),
+          Text('PRÉVIA', style: TextStyle(color: Cores.azul, fontWeight: FontWeight.w800, fontSize: 12, letterSpacing: 1)),
           const Spacer(),
           if (falta.isNotEmpty) Selo('Faltam ${falta.length}', Cores.aviso, Cores.avisoBg) else Selo('Completo', Cores.ok, Cores.okBg),
         ]),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: Cores.borda)),
-          child: Text.rich(TextSpan(children: _previa), style: const TextStyle(fontSize: 12.5, height: 1.5, color: Cores.texto)),
+          decoration: BoxDecoration(color: Cores.superficie, borderRadius: BorderRadius.circular(6), border: Border.all(color: Cores.borda)),
+          child: Text.rich(TextSpan(children: _previa), style: TextStyle(fontSize: 12.5, height: 1.5, color: Cores.texto)),
         ),
       ]),
       bottomNavigationBar: RodapeAcao(BotaoSalvar(salvando: _salvando, onPressed: _gerar, texto: 'Gerar contrato (simulado)')),

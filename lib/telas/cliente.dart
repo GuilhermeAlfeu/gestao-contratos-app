@@ -61,9 +61,9 @@ class _Botao extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(children: [
-            Container(width: 44, height: 44, decoration: const BoxDecoration(color: Cores.azulClaro, shape: BoxShape.circle), child: Icon(i, color: Cores.azul, size: 21)),
+            Container(width: 44, height: 44, decoration: BoxDecoration(color: Cores.azulClaro, shape: BoxShape.circle), child: Icon(i, color: Cores.azul, size: 21)),
             const SizedBox(height: 5),
-            Text(t, style: const TextStyle(fontSize: 12, color: Cores.texto2, fontWeight: FontWeight.w600)),
+            Text(t, style: TextStyle(fontSize: 12, color: Cores.texto2, fontWeight: FontWeight.w600)),
           ]),
         ),
       );
@@ -94,7 +94,7 @@ class _EscolherClienteState extends State<EscolherCliente> {
         itemCount: l.length,
         separatorBuilder: (_, i) => const Divider(indent: 72),
         itemBuilder: (_, i) => ListTile(
-          tileColor: Colors.white,
+          tileColor: Cores.superficie,
           leading: Avatar(l[i].razaoSocial),
           title: Text(l[i].razaoSocial),
           subtitle: Text(fmtDoc(l[i].documento)),
@@ -148,7 +148,7 @@ class TelaCliente extends StatelessWidget {
                       }
                     }
                   },
-                  itemBuilder: (_) => const [
+                  itemBuilder: (_) => [
                     PopupMenuItem(value: 'editar', child: ListTile(leading: Icon(Icons.edit_outlined), title: Text('Editar'))),
                     PopupMenuItem(value: 'excluir', child: ListTile(leading: Icon(Icons.delete_outline, color: Cores.perigo), title: Text('Excluir', style: TextStyle(color: Cores.perigo)))),
                   ],

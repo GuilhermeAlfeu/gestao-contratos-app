@@ -25,7 +25,7 @@ class TelaUsuarios extends StatelessWidget {
               label: const Text('Novo usuário'),
             ),
             body: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 96), children: [
-              const Text('Usuários fictícios da demonstração. Senha nova ou redefinida obriga a troca no próximo acesso.', style: TextStyle(color: Cores.texto3)),
+              Text('Usuários fictícios da demonstração. Senha nova ou redefinida obriga a troca no próximo acesso.', style: TextStyle(color: Cores.texto3)),
               const SizedBox(height: 12),
               for (final u in us)
                 Card(

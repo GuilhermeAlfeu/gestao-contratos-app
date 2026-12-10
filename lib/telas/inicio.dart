@@ -123,7 +123,7 @@ class PainelTela extends StatelessWidget {
       onRefresh: () => _puxarAtualizar(context),
       child: ListView(padding: EdgeInsets.zero, children: [
         Container(
-          decoration: const BoxDecoration(gradient: LinearGradient(colors: [Cores.navy700, Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+          decoration: BoxDecoration(gradient: LinearGradient(colors: [Cores.navy700, Cores.navy800, Cores.navy900], begin: Alignment.topLeft, end: Alignment.bottomRight)),
           padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 18, 20, 26),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -176,7 +176,7 @@ class PainelTela extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 7),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                           Row(children: [
-                            Expanded(child: Text(k, style: const TextStyle(color: Cores.texto2, fontSize: 14), overflow: TextOverflow.ellipsis)),
+                            Expanded(child: Text(k, style: TextStyle(color: Cores.texto2, fontSize: 14), overflow: TextOverflow.ellipsis)),
                             Text(moeda(x.v), style: const TextStyle(fontWeight: FontWeight.w700, fontFeatures: [FontFeature.tabularFigures()])),
                           ]),
                           const SizedBox(height: 5),
@@ -188,13 +188,13 @@ class PainelTela extends StatelessWidget {
                                   child: Container(
                                     height: 10,
                                     width: maxS == 0 ? 2 : (c.maxWidth * x.v / maxS).clamp(2, c.maxWidth),
-                                    decoration: const BoxDecoration(color: Cores.azul, borderRadius: BorderRadius.horizontal(right: Radius.circular(4))),
+                                    decoration: BoxDecoration(color: Cores.azul, borderRadius: BorderRadius.horizontal(right: Radius.circular(4))),
                                   ),
                                 ),
                               ),
                             ),
                             const SizedBox(width: 10),
-                            SizedBox(width: 82, child: Text('${x.n} contrato${x.n > 1 ? 's' : ''}', textAlign: TextAlign.right, style: const TextStyle(color: Cores.texto3, fontSize: 12))),
+                            SizedBox(width: 82, child: Text('${x.n} contrato${x.n > 1 ? 's' : ''}', textAlign: TextAlign.right, style: TextStyle(color: Cores.texto3, fontSize: 12))),
                           ]),
                         ]),
                       );
@@ -229,11 +229,11 @@ class _Kpi extends StatelessWidget {
                   child: Icon(icone, size: 17, color: cor),
                 ),
                 const SizedBox(width: 8),
-                Expanded(child: Text(rotulo, style: const TextStyle(fontSize: 12.5, color: Cores.texto2, fontWeight: FontWeight.w600), maxLines: 2)),
+                Expanded(child: Text(rotulo, style: TextStyle(fontSize: 12.5, color: Cores.texto2, fontWeight: FontWeight.w600), maxLines: 2)),
               ]),
               const Spacer(),
               Text(valor, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
-              Text(detalhe, style: const TextStyle(fontSize: 11.5, color: Cores.texto3), maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(detalhe, style: TextStyle(fontSize: 11.5, color: Cores.texto3), maxLines: 1, overflow: TextOverflow.ellipsis),
             ]),
           ),
         ),
@@ -248,8 +248,8 @@ class _LinhaAlerta extends StatelessWidget {
         onTap: () => abrirContrato(context, a.contrato.id),
         leading: SizedBox(width: 74, child: Center(child: Selo.alerta(a.grav, prazoCurto(a.dias)))),
         title: Text(app.nomeCliente(a.contrato), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5), maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text('${a.contrato.numero} · ${a.texto}', style: const TextStyle(fontSize: 12.5, color: Cores.texto3), maxLines: 2),
-        trailing: const Icon(Icons.chevron_right, color: Cores.texto3),
+        subtitle: Text('${a.contrato.numero} · ${a.texto}', style: TextStyle(fontSize: 12.5, color: Cores.texto3), maxLines: 2),
+        trailing: Icon(Icons.chevron_right, color: Cores.texto3),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
       );
 }
@@ -321,7 +321,7 @@ class _ContratosTelaState extends State<ContratosTela> {
           separatorBuilder: (_, i) => const SizedBox(height: 10),
           itemBuilder: (_, i) {
             if (i == 0) {
-              return Text('${lista.length} contrato(s) · ${moeda(total)}/mês', style: const TextStyle(color: Cores.texto3, fontSize: 13));
+              return Text('${lista.length} contrato(s) · ${moeda(total)}/mês', style: TextStyle(color: Cores.texto3, fontSize: 13));
             }
             return CartaoContrato(lista[i - 1]);
           },
@@ -356,13 +356,13 @@ class CartaoContrato extends StatelessWidget {
             ]),
             const SizedBox(height: 3),
             Text([c.numero, if (mostrarCliente && c.servico.isNotEmpty) c.servico, if (c.responsavel.isNotEmpty) c.responsavel].join(' · '),
-                style: const TextStyle(color: Cores.texto3, fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
+                style: TextStyle(color: Cores.texto3, fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
             const SizedBox(height: 10),
             Row(children: [
               Selo.status(c.status),
               if (al.isNotEmpty) ...[const SizedBox(width: 6), Selo.alerta(pior, '${al.length} alerta${al.length > 1 ? 's' : ''}')],
               const Spacer(),
-              Text(c.dataFim.isEmpty ? 'Prazo indeterminado' : 'Até ${data(c.dataFim)}', style: const TextStyle(color: Cores.texto2, fontSize: 12.5)),
+              Text(c.dataFim.isEmpty ? 'Prazo indeterminado' : 'Até ${data(c.dataFim)}', style: TextStyle(color: Cores.texto2, fontSize: 12.5)),
             ]),
           ]),
         ),
@@ -425,15 +425,15 @@ class _ClientesTelaState extends State<ClientesTela> {
                   final at = app.contratosDoCliente(c.id).where((x) => x.ativo).toList();
                   final v = at.fold<double>(0, (a, x) => a + x.valorMensal);
                   return ListTile(
-                    tileColor: Colors.white,
+                    tileColor: Cores.superficie,
                     onTap: () => abrirCliente(context, c.id),
                     leading: Avatar(c.razaoSocial),
                     title: Text(c.razaoSocial, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
                     subtitle: Text([fmtDoc(c.documento), if (c.cidade.isNotEmpty) c.cidade].where((e) => e.isNotEmpty).join(' · '),
-                        style: const TextStyle(color: Cores.texto3, fontSize: 12.5)),
+                        style: TextStyle(color: Cores.texto3, fontSize: 12.5)),
                     trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                       Text(moeda(v), style: const TextStyle(fontWeight: FontWeight.w700)),
-                      Text('${at.length} ativo(s)', style: const TextStyle(color: Cores.texto3, fontSize: 12)),
+                      Text('${at.length} ativo(s)', style: TextStyle(color: Cores.texto3, fontSize: 12)),
                     ]),
                   );
                 },
@@ -463,18 +463,18 @@ class _PrazosTelaState extends State<PrazosTela> {
         child: Secao(
           titulo,
           [
-            Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 6), child: Text(sub, style: const TextStyle(color: Cores.texto3, fontSize: 12.5))),
+            Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 6), child: Text(sub, style: TextStyle(color: Cores.texto3, fontSize: 12.5))),
             if (l.isEmpty) const Vazio('Nada pendente neste período.', icone: Icons.check_circle_outline),
             ...l.map((a) => ListTile(
                   onTap: () => abrirContrato(context, a.contrato.id),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                   leading: SizedBox(width: 74, child: Center(child: Selo.alerta(a.dias < 0 || a.dias <= 15 ? Gravidade.perigo : Gravidade.aviso, prazoCurto(a.dias)))),
                   title: Text(app.nomeCliente(a.contrato), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text('${data(a.data)} · ${a.contrato.numero} · ${moeda(a.contrato.valorMensal)}/mês', style: const TextStyle(fontSize: 12.5, color: Cores.texto3)),
-                  trailing: const Icon(Icons.chevron_right, color: Cores.texto3),
+                  subtitle: Text('${data(a.data)} · ${a.contrato.numero} · ${moeda(a.contrato.valorMensal)}/mês', style: TextStyle(fontSize: 12.5, color: Cores.texto3)),
+                  trailing: Icon(Icons.chevron_right, color: Cores.texto3),
                 )),
           ],
-          acao: Padding(padding: const EdgeInsets.only(right: 8), child: Text('${l.length}', style: const TextStyle(fontWeight: FontWeight.w800, color: Cores.texto2))),
+          acao: Padding(padding: const EdgeInsets.only(right: 8), child: Text('${l.length}', style: TextStyle(fontWeight: FontWeight.w800, color: Cores.texto2))),
           padding: const EdgeInsets.only(bottom: 6),
         ),
       );

@@ -58,7 +58,7 @@ class TelaContrato extends StatelessWidget {
                       if (c.vigente && c.dataFim.isNotEmpty) const PopupMenuItem(value: 'renovar', child: ListTile(leading: Icon(Icons.autorenew), title: Text('Renovar'))),
                       if (c.vigente) const PopupMenuItem(value: 'encerrar', child: ListTile(leading: Icon(Icons.cancel_outlined), title: Text('Encerrar'))),
                       if (app.usuario.admin)
-                        const PopupMenuItem(value: 'excluir', child: ListTile(leading: Icon(Icons.delete_outline, color: Cores.perigo), title: Text('Excluir', style: TextStyle(color: Cores.perigo)))),
+                        PopupMenuItem(value: 'excluir', child: ListTile(leading: Icon(Icons.delete_outline, color: Cores.perigo), title: Text('Excluir', style: TextStyle(color: Cores.perigo)))),
                     ],
                   ),
               ],
@@ -90,7 +90,7 @@ class TelaContrato extends StatelessWidget {
                   Secao('Cliente', [
                     InkWell(
                       onTap: cl == null ? null : () => abrirCliente(context, cl.id),
-                      child: Info('Nome', null, filho: Text(cl?.razaoSocial ?? '', style: const TextStyle(fontSize: 15, color: Cores.azul, fontWeight: FontWeight.w600))),
+                      child: Info('Nome', null, filho: Text(cl?.razaoSocial ?? '', style: TextStyle(fontSize: 15, color: Cores.azul, fontWeight: FontWeight.w600))),
                     ),
                     Info('CPF / CNPJ', fmtDoc(cl?.documento)),
                     Info('Contato', [cl?.contato ?? '', fmtFone(cl?.telefone)].where((e) => e.isNotEmpty).join(' · ')),
@@ -126,7 +126,7 @@ class TelaContrato extends StatelessWidget {
                   ],
                   const SizedBox(height: 14),
                   Text('Cadastrado em ${dataHora(c.criadoEm)} por ${c.criadoPor}\nÚltima alteração em ${dataHora(c.atualizadoEm)} por ${c.atualizadoPor}',
-                      style: const TextStyle(color: Cores.texto3, fontSize: 12)),
+                      style: TextStyle(color: Cores.texto3, fontSize: 12)),
                 ]),
                 hist.isEmpty
                     ? const Vazio('Sem histórico.')
@@ -192,7 +192,7 @@ class _AbasDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => 48;
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => Material(
-        color: Colors.white,
+        color: Cores.superficie,
         elevation: overlapsContent ? 1 : 0,
         child: TabBar(tabs: [const Tab(text: 'Resumo'), Tab(text: 'Histórico ($nHist)')]),
       );
@@ -224,7 +224,7 @@ class _ItemHistorico extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${dataHora(e.em)} · ${e.por}', style: const TextStyle(fontSize: 12, color: Cores.texto3)),
+                Text('${dataHora(e.em)} · ${e.por}', style: TextStyle(fontSize: 12, color: Cores.texto3)),
                 const SizedBox(height: 2),
                 Text(e.texto, style: const TextStyle(fontSize: 14.5)),
               ]),
@@ -239,7 +239,7 @@ Future<void> abrirFolha(BuildContext context, Widget folha) => showModalBottomSh
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Cores.superficie,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (c) => Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(c).viewInsets.bottom), child: folha),
     );
@@ -255,7 +255,7 @@ class _Folha extends StatelessWidget {
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Cores.borda, borderRadius: BorderRadius.circular(2)))),
           const SizedBox(height: 14),
           Text(titulo, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-          Text(sub, style: const TextStyle(color: Cores.texto3)),
+          Text(sub, style: TextStyle(color: Cores.texto3)),
           const SizedBox(height: 18),
           ...filhos,
         ]),
@@ -315,7 +315,7 @@ class _FolhaReajusteState extends State<FolhaReajuste> with _Salvamento {
       CampoMoeda('Novo valor mensal', _novo, (v) => setState(() => _novo = v)),
       Padding(
         padding: const EdgeInsets.only(top: 6, left: 4),
-        child: Text('Variação de ${p.toStringAsFixed(2).replaceAll('.', ',')}%', style: const TextStyle(color: Cores.texto3, fontSize: 12.5)),
+        child: Text('Variação de ${p.toStringAsFixed(2).replaceAll('.', ',')}%', style: TextStyle(color: Cores.texto3, fontSize: 12.5)),
       ),
       const Espaco(),
       CampoData('Próximo reajuste', _proximo, (v) => setState(() => _proximo = v)),
